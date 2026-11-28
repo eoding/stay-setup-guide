@@ -1926,6 +1926,10 @@ class OccupancyKeyIsNotASheetCellTest(unittest.TestCase):
 """
         self.assertEqual(self.cells(body), [])
 
+    def test_supplier_codes_only_exempt_in_the_literal_code_field(self):
+        body = "| 호텔측 코드 | MA02 |\n| 호텔측 코드 | XX01 Plus |\n주의: B47 참고"
+        self.assertEqual(self.cells(body), ["B47"])
+
     def test_a_real_coordinate_on_an_occupancy_line_is_still_caught(self):
         """줄만 보고 통째로 건너뛰면 안 된다 — 그 줄의 `B47` 은 여전히 시트 좌표다."""
         body = """
