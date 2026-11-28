@@ -4879,6 +4879,9 @@ def check(md_path, photos_dir=None, share_name=None, dictionary_path=None, contr
     for l in lines:
         if l.startswith("```") or _address_row(l):
             continue
+        # MA02, XX01 Plus 같은 계약 코드는 호텔측 코드 값에 그대로 입력한다.
+        if re.fullmatch(r"\s*\|\s*호텔측 코드\s*\|\s*[A-Z]{1,2}\d{1,3}(?: +[A-Za-z]+)?\s*\|\s*", l):
+            continue
         spans = _keyed_spans(l)
         for m in CELL.finditer(l):
             if CELL_EXCLUDE.match(m.group(0)):
